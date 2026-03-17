@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Quiz Website</title>
+    <link rel="stylesheet" href="/assets/theme.css">
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+    <div class="background-orb orb-one"></div>
+    <div class="background-orb orb-two"></div>
+
+    <main class="page-shell">
+        <section id="login-panel" class="login-card reveal">
+            <div>
+                <p class="eyebrow">Student Access</p>
+                <h2 class="panel-title">Enter Student Name</h2>
+                <p class="hero-text">Start the quiz with your name so your result appears on the leaderboard and certificate.</p>
+            </div>
+            <form id="login-form" class="login-form">
+                <label class="field-label" for="student-name">Student Name</label>
+                <input id="student-name" class="text-input" type="text" placeholder="Enter full name" maxlength="40" required>
+                <button class="primary-btn" type="submit">Start Quiz</button>
+            </form>
+        </section>
+
+        <section id="portal-content" class="portal-content">
+        <section class="hero-card reveal">
+            <div class="hero-copy">
+                <p class="eyebrow">Advanced Mini Project</p>
+                <h1>Java Quiz Portal</h1>
+                <p id="hero-description" class="hero-text">A more polished website frontend served by Java with progress tracking, countdown timer, answer review, and a responsive dashboard-style layout.</p>
+                <div class="hero-tags">
+                    <span>Java Backend</span>
+                    <span>Responsive UI</span>
+                    <span>Advanced CSS</span>
+                    <span>Answer Review</span>
+                </div>
+                <div class="hero-controls">
+                    <button id="theme-toggle-btn" class="secondary-btn compact-btn" type="button">Dark Mode</button>
+                    <button id="shuffle-btn" class="ghost-btn compact-btn" type="button">Shuffle Questions</button>
+                    <button id="practice-btn" class="secondary-btn compact-btn" type="button">Practice Mode</button>
+                </div>
+            </div>
+            <div class="hero-metrics">
+                <article class="metric-card">
+                    <p class="metric-label">Questions</p>
+                    <h2 id="hero-total">0</h2>
+                </article>
+                <article class="metric-card">
+                    <p class="metric-label">Answered</p>
+                    <h2 id="hero-answered">0</h2>
+                </article>
+                <article class="metric-card highlight-card">
+                    <p class="metric-label">Timer</p>
+                    <h2 id="timer-text">00:00</h2>
+                </article>
+                <article class="metric-card">
+                    <p class="metric-label">Categories</p>
+                    <h2 id="hero-categories">0</h2>
+                </article>
+            </div>
+        </section>
+
+        <section class="workspace reveal">
+            <aside class="sidebar-card">
+                <div class="sidebar-section">
+                    <p class="section-label">Navigator</p>
+                    <h2 class="sidebar-title">Question Palette</h2>
+                    <p class="sidebar-text">Jump directly to any question and track which ones are complete.</p>
+                </div>
+                <div id="palette" class="palette-grid"></div>
+                <div class="sidebar-summary">
+                    <div class="summary-row">
+                        <span>Completion</span>
+                        <strong id="completion-rate">0%</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Current Category</span>
+                        <strong id="current-category">-</strong>
+                    </div>
+                </div>
+                <div class="legend">
+                    <span><i class="legend-dot current-dot"></i> Current</span>
+                    <span><i class="legend-dot answered-dot"></i> Answered</span>
+                    <span><i class="legend-dot pending-dot"></i> Pending</span>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="sidebar-section">
+                    <p class="section-label">Leaderboard</p>
+                    <h2 class="sidebar-title">Top Scores</h2>
+                </div>
+                <div id="leaderboard-panel" class="leaderboard-list"></div>
+            </aside>
+
+            <section class="quiz-card">
+                <div class="quiz-header">
+                    <div>
+                        <p class="section-label">Quiz Progress</p>
+                        <h2 id="quiz-title">Loading questions...</h2>
+                    </div>
+                    <div class="header-badges">
+                        <div class="progress-pill" id="progress-pill">0 / 0</div>
+                        <div class="time-pill" id="time-pill">00:00</div>
+                    </div>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+
+                <div class="toolbar">
+                    <div id="question-meta" class="question-meta"></div>
+                    <div class="toolbar-actions">
+                        <button id="pause-btn" class="secondary-btn compact-btn" type="button">Pause Timer</button>
+                        <button id="save-btn" class="secondary-btn compact-btn" type="button">Save Progress</button>
+                        <button id="clear-btn" class="ghost-btn compact-btn" type="button">Clear Saved</button>
+                    </div>
+                </div>
+
+                <div class="control-bar">
+                    <select id="category-filter" class="text-input filter-input">
+                        <option value="All">All Categories</option>
+                    </select>
+                    <select id="status-filter" class="text-input filter-input">
+                        <option value="All">All Status</option>
+                        <option value="Answered">Answered</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+                    <input id="question-search" class="text-input filter-input" type="text" placeholder="Search questions">
+                </div>
+
+                <div class="insight-grid">
+                    <article class="insight-card">
+                        <p class="metric-label">Answered</p>
+                        <h3 id="answered-insight">0</h3>
+                    </article>
+                    <article class="insight-card">
+                        <p class="metric-label">Pending</p>
+                        <h3 id="pending-insight">0</h3>
+                    </article>
+                    <article class="insight-card">
+                        <p class="metric-label">Accuracy</p>
+                        <h3 id="accuracy-insight">-</h3>
+                    </article>
+                    <article class="insight-card">
+                        <p class="metric-label">Visible</p>
+                        <h3 id="visible-insight">0</h3>
+                    </article>
+                </div>
+
+                <div id="question-container" class="question-container"></div>
+
+                <div class="actions">
+                    <button id="prev-btn" class="secondary-btn" type="button">Previous</button>
+                    <button id="next-btn" class="primary-btn" type="button">Next</button>
+                </div>
+            </section>
+        </section>
+
+        <section class="workspace reveal lower-grid">
+            <section class="admin-card">
+                <div class="sidebar-section">
+                    <p class="section-label">Admin Panel</p>
+                    <h2 class="sidebar-title">Add New Question</h2>
+                    <p class="sidebar-text">Use the admin key to add new questions to the running portal.</p>
+                </div>
+                <form id="admin-form" class="admin-form">
+                    <input id="admin-key" class="text-input" type="password" placeholder="Admin key">
+                    <input id="admin-prompt" class="text-input" type="text" placeholder="Question prompt" required>
+                    <div class="split-grid">
+                        <input id="admin-category" class="text-input" type="text" placeholder="Category" required>
+                        <select id="admin-difficulty" class="text-input">
+                            <option>Easy</option>
+                            <option>Medium</option>
+                            <option>Hard</option>
+                        </select>
+                    </div>
+                    <div class="split-grid">
+                        <input id="admin-option-1" class="text-input" type="text" placeholder="Option 1" required>
+                        <input id="admin-option-2" class="text-input" type="text" placeholder="Option 2" required>
+                        <input id="admin-option-3" class="text-input" type="text" placeholder="Option 3" required>
+                        <input id="admin-option-4" class="text-input" type="text" placeholder="Option 4" required>
+                    </div>
+                    <div class="split-grid narrow-grid">
+                        <select id="admin-correct" class="text-input">
+                            <option value="1">Correct Option 1</option>
+                            <option value="2">Correct Option 2</option>
+                            <option value="3">Correct Option 3</option>
+                            <option value="4">Correct Option 4</option>
+                        </select>
+                        <input id="admin-explanation" class="text-input" type="text" placeholder="Explanation" required>
+                    </div>
+                    <button class="primary-btn" type="submit">Add Question</button>
+                    <p id="admin-message" class="helper-text"></p>
+                </form>
+            </section>
+
+            <section class="certificate-card">
+                <div class="sidebar-section">
+                    <p class="section-label">Certificate</p>
+                    <h2 class="sidebar-title">Result Certificate</h2>
+                    <p class="sidebar-text">After completing the quiz, generate a printable certificate or download the result page.</p>
+                </div>
+                <div id="certificate-preview" class="certificate-preview">
+                    <p class="helper-text">Finish the quiz to unlock the certificate preview.</p>
+                </div>
+                <div class="toolbar-actions">
+                    <button id="print-certificate-btn" class="secondary-btn compact-btn" type="button">Print Certificate</button>
+                    <button id="download-result-btn" class="ghost-btn compact-btn" type="button">Download Result</button>
+                </div>
+            </section>
+        </section>
+        </section>
+    </main>
+
+    <script src="/assets/config.js"></script>
+    <script src="/assets/api.js"></script>
+    <script src="/assets/ui.js"></script>
+    <script src="/assets/app.js"></script>
+</body>
+</html>

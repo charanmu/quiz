@@ -1,0 +1,58 @@
+:root {
+    --bg-main: #f4efe7;
+    --bg-accent: #d4e4dd;
+    --bg-panel: rgba(255, 252, 247, 0.86);
+    --bg-panel-strong: rgba(255, 255, 255, 0.96);
+    --ink-strong: #1f2d3d;
+    --ink-soft: #5d6d79;
+    --ink-faint: #8593a0;
+    --primary: #0d7c66;
+    --primary-deep: #0b5c4b;
+    --highlight: #e49b3e;
+    --success: #12805c;
+    --danger: #b54848;
+    --line: rgba(31, 45, 61, 0.12);
+    --shadow-lg: 0 24px 60px rgba(33, 47, 63, 0.14);
+    --shadow-sm: 0 10px 24px rgba(33, 47, 63, 0.08);
+    --radius-xl: 32px;
+    --radius-lg: 22px;
+    --radius-md: 16px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink-strong);
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.9), transparent 28%),
+        radial-gradient(circle at right 15%, rgba(228, 155, 62, 0.16), transparent 20%),
+        linear-gradient(135deg, var(--bg-main), var(--bg-accent));
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+body.dark-theme {
+    --bg-main: #112028;
+    --bg-accent: #182c35;
+    --bg-panel: rgba(17, 27, 35, 0.88);
+    --bg-panel-strong: rgba(23, 35, 44, 0.96);
+    --ink-strong: #edf5f7;
+    --ink-soft: #adc0c9;
+    --ink-faint: #7c95a0;
+    --line: rgba(237, 245, 247, 0.1);
+    --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.28);
+    --shadow-sm: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
